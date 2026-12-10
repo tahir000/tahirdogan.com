@@ -243,6 +243,26 @@ h2 em{font-style:normal;color:var(--ink-2)}
 .up svg{width:14px;height:14px}
 #fx{position:fixed;inset:0;z-index:90;width:100%;height:100%;pointer-events:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* tema düğmesi: klasik masa lambası; açık tema lambanın yanık hali. Geçişte ışık lambadan hüzme olarak yayılır ya da lambaya çekilir */
+@property --lw{syntax:'<angle>';inherits:false;initial-value:0deg}
+.lamb{width:52px;height:42px;flex:none;padding:0;border:0;border-radius:999px;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink-2);transition:background .3s,color .3s}
+.lamb:hover{background:var(--line-2);color:var(--ink)}
+.lamb svg{width:40px;height:36px;overflow:visible}
+.lp-l{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.lp-bulb{fill:none;stroke:currentColor;stroke-width:1.35;stroke-linejoin:round;transition:fill .25s,stroke .25s}
+.lp-glow{fill:url(#lpG);opacity:0;transition:opacity .4s}
+.lp-s{stop-color:var(--blue)}
+.lamb[aria-pressed=true]{color:var(--ink)}
+.lamb[aria-pressed=true] .lp-glow{opacity:1}
+.lamb[aria-pressed=true] .lp-bulb{fill:var(--blue);stroke:var(--blue)}
+.lp-ch{transform-box:view-box;transform-origin:32px 17px}
+.lamb.pull .lp-ch{animation:cek .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cek{25%{transform:translateY(3.2px)}}
+@property --lr{syntax:'<length>';inherits:false;initial-value:0px}
+:root.lamba-ac::view-transition-new(root),:root.lamba-kapat::view-transition-old(root){-webkit-mask-image:conic-gradient(from 180deg at var(--lx) var(--ly),#000 var(--lw),transparent calc(var(--lw) + 18deg),transparent calc(342deg - var(--lw)),#000 calc(360deg - var(--lw))),radial-gradient(circle at var(--lx) var(--ly),#000 var(--lr),transparent calc(var(--lr) + 40vmax));-webkit-mask-composite:source-in;mask-image:conic-gradient(from 180deg at var(--lx) var(--ly),#000 var(--lw),transparent calc(var(--lw) + 18deg),transparent calc(342deg - var(--lw)),#000 calc(360deg - var(--lw))),radial-gradient(circle at var(--lx) var(--ly),#000 var(--lr),transparent calc(var(--lr) + 40vmax));mask-composite:intersect}
+:root.lamba-kapat::view-transition-old(root){z-index:2}
+.hale{position:fixed;inset:0;z-index:299;pointer-events:none;background:radial-gradient(90vmax 90vmax at var(--lx) var(--ly),rgba(46,108,176,.12),rgba(46,108,176,.045) 38%,transparent 72%)}
+@media (prefers-reduced-motion:reduce){.lamb.pull .lp-ch{animation:none}}
 section.off *:not(.rv):not(.in){animation-play-state:paused!important}
 
 @media (prefers-reduced-motion:no-preference){
