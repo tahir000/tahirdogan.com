@@ -41,21 +41,63 @@ safe('nav',()=>{
   const up=$('#up');if(up)up.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
 });
 
-/* tema: koyu imza, istenirse açık gri; dairesel geçiş; seçim bütün sayfalarda ortak */
+/* tema: klasik bir masa lambası; dokununca tok bir tık sesiyle yanar ya da söner, ışık lambadan hüzme olarak yayılır ya da lambaya çekilir */
 safe('theme',()=>{
   const tb=$('#tema');if(!tb)return;
-  const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>';
-  const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+  tb.className='lamb';
+  tb.innerHTML='<svg viewBox="0 0 44 40" aria-hidden="true"><defs><linearGradient id="lpG" x1="0" y1="0" x2="0" y2="1"><stop class="lp-s" offset="0" stop-opacity=".55"/><stop class="lp-s" offset="1" stop-opacity="0"/></linearGradient></defs>'
+    +'<path class="lp-glow" d="M8.5 17.6 2 38.6h40l-6.5-21Z"/>'
+    +'<path class="lp-l" d="M6.5 17C6.5 10 13 5.6 22 5.6S37.5 10 37.5 17Z"/><path class="lp-l" d="M22 5.6V3.5"/><circle class="lp-l" cx="22" cy="2.5" r="1"/>'
+    +'<path class="lp-bulb" d="M18.6 17.4a3.4 3.4 0 0 0 6.8 0Z"/>'
+    +'<path class="lp-l" d="M22 21.2v12.4M19.6 26.6h4.8"/><path class="lp-l" d="M13 38.5c0-2.6 3.6-4.7 9-4.7s9 2.1 9 4.7ZM10.5 38.5h23"/>'
+    +'<g class="lp-ch"><path class="lp-l" d="M32 17.2v6.2"/><circle class="lp-l" cx="32" cy="24.6" r="1.2"/></g></svg>';
   const theme=()=>root.dataset.theme==='light'?'light':'dark';
-  const paint=()=>{const dk=theme()==='dark';tb.innerHTML=dk?SUN:MOON;tb.setAttribute('aria-label',dk?'Açık temaya geç':'Koyu temaya geç');const m=$('meta[name="theme-color"]');if(m)m.content=dk?'#15171b':'#f2f3f5'};
+  const paint=()=>{const lt=theme()==='light';tb.setAttribute('aria-pressed',String(lt));tb.setAttribute('aria-label',lt?'Lambayı söndür, koyu tema':'Lambayı yak, açık tema');const m=$('meta[name="theme-color"]');if(m)m.content=lt?'#f2f3f5':'#15171b'};
   paint();
-  tb.addEventListener('click',e=>{const nx=theme()==='dark'?'light':'dark';const apply=()=>{if(nx==='light')root.dataset.theme='light';else delete root.dataset.theme;try{localStorage.setItem('td-theme',nx)}catch(_){}paint()};
+  /* tok bir tık: kısa ve keskin bir vuruş, altında boğuk bir gövde, ardından hafif bir mekanizma sesi */
+  const tikSes=(ac,t,on)=>{
+    const sr=ac.sampleRate,n=Math.floor(sr*.028),b=ac.createBuffer(1,n,sr),d=b.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,9);
+    const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=on?2900:2300;f.Q.value=1.1;
+    const g=ac.createGain();g.gain.value=.55;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);
+    const o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(on?200:165,t);o.frequency.exponentialRampToValueAtTime(on?105:85,t+.055);
+    const g2=ac.createGain();g2.gain.setValueAtTime(.0001,t);g2.gain.exponentialRampToValueAtTime(.45,t+.003);g2.gain.exponentialRampToValueAtTime(.0001,t+.09);
+    o.connect(g2);g2.connect(ac.destination);o.start(t);o.stop(t+.1);
+    const s2=ac.createBufferSource();s2.buffer=b;const f2=ac.createBiquadFilter();f2.type='highpass';f2.frequency.value=3800;
+    const g3=ac.createGain();g3.gain.value=.14;s2.connect(f2);f2.connect(g3);g3.connect(ac.destination);s2.start(t+.048);
+  };
+  let ac=null;
+  const tik=on=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();if(ac.state==='suspended')ac.resume();tikSes(ac,ac.currentTime+.004,on)}catch(_){}};
+  if(location.search.includes('test'))window.__tdTik=tikSes;
+  const set=v=>{if(v==='light')root.dataset.theme='light';else delete root.dataset.theme};
+  tb.addEventListener('click',()=>{
+    const nx=theme()==='dark'?'light':'dark',on=nx==='light';
+    tik(on);
+    tb.classList.remove('pull');void tb.offsetWidth;tb.classList.add('pull');
+    const apply=()=>{set(nx);try{localStorage.setItem('td-theme',nx)}catch(_){}paint()};
     if(reduce||!document.startViewTransition){apply();return}
-    const x=e.clientX||innerWidth-40,y=e.clientY||30,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-    const vt=document.startViewTransition(apply);
-    vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(.2,.8,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+    const r=tb.querySelector('svg').getBoundingClientRect();
+    root.style.setProperty('--lx',(r.left+r.width*.5).toFixed(1)+'px');root.style.setProperty('--ly',(r.top+r.height*.47).toFixed(1)+'px');
+    const cls=on?'lamba-ac':'lamba-kapat';root.classList.add(cls);
+    const hale=document.createElement('div');hale.className='hale';hale.setAttribute('aria-hidden','true');
+    const vt=document.startViewTransition(()=>{apply();if(on)document.body.appendChild(hale)});
+    vt.ready.then(()=>{
+      if(on){
+        const o={duration:1500,easing:'cubic-bezier(.3,.05,.25,1)',fill:'both',pseudoElement:'::view-transition-new(root)'};
+        root.animate({'--lw':['-20deg','70deg','128deg','200deg'],offset:[0,.42,.82,1]},o);
+        root.animate({'--lr':['0vmax','55vmax','150vmax'],offset:[0,.4,1]},o);
+        root.animate({opacity:[0,1,1],offset:[0,.3,1]},o);
+        hale.animate({opacity:[0,.85,.85,0],offset:[0,.22,.55,1]},{duration:2100,easing:'ease-in-out',fill:'both'}).finished.then(()=>hale.remove(),()=>hale.remove());
+      }else{
+        const o={duration:1300,easing:'cubic-bezier(.45,.05,.35,1)',fill:'both',pseudoElement:'::view-transition-old(root)'};
+        root.animate({'--lw':['200deg','128deg','60deg','-20deg'],offset:[0,.18,.6,1]},o);
+        root.animate({'--lr':['150vmax','80vmax','0vmax'],offset:[0,.45,1]},o);
+        root.animate({opacity:[1,1,0],offset:[0,.55,1]},o);
+      }
+    }).catch(()=>{hale.remove()});
+    vt.finished.finally(()=>root.classList.remove(cls));
   });
-  addEventListener('storage',e=>{if(e.key!=='td-theme')return;if(e.newValue==='light')root.dataset.theme='light';else delete root.dataset.theme;paint()});
+  addEventListener('storage',e=>{if(e.key!=='td-theme')return;set(e.newValue==='light'?'light':'dark');paint()});
 });
 
 /* Kerteriz halkaları: örnek değerler, kendiliğinden ya da düğmeyle değişir */
