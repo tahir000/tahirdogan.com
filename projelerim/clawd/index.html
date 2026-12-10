@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clawd | Tahir Doğan</title>
+<meta name="description" content="Clawd: Claude Code'un maskotundan esinlenen, masaüstünde dolaşan ve Claude Code komutlarıyla ilgili öneri veren piksel karakter. Windows ve macOS, açık kaynak.">
+<link rel="canonical" href="https://tahirdogan.com/projelerim/clawd/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tahir Doğan"><meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Clawd | Tahir Doğan"><meta property="og:description" content="Clawd: Claude Code'un maskotundan esinlenen, masaüstünde dolaşan ve Claude Code komutlarıyla ilgili öneri veren piksel karakter. Windows ve macOS, açık kaynak.">
+<meta property="og:url" content="https://tahirdogan.com/projelerim/clawd/"><meta property="og:image" content="https://tahirdogan.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15171b">
+<link rel="icon" href="../../favicon.ico?v=td3" sizes="32x32">
+<link rel="icon" href="../../favicon.svg?v=td3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=td3">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Geist+Mono:wght@400..600&display=swap">
+<script>{try{const t=localStorage.getItem('td-theme');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}}</script>
+<link rel="stylesheet" href="../proje.css">
+<script defer src="../proje.js"></script>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../../" aria-label="Tahir Doğan, ana sayfa"><svg class="mk" viewBox="0 0 512 496" aria-hidden="true"><path d="M505.75 255C505.75 400.11 404.92 490 248.75 490H229.75V44.43C146.05 47.95 80.95 75.41 35.23 129.29L6.26 104.71C63.29 37.49 145.49 6 248.75 6C398.03 6 505.75 109.25 505.75 255ZM267.74 451.34C392.56 444.83 467.75 372.21 467.75 255C467.75 136.85 386.24 52.79 267.74 44.81Z"/></svg><span>Tahir Doğan</span></a>
+    <nav class="links" aria-label="Bölümler"><span class="uline" aria-hidden="true"></span><a href="../../#hakkimda">Hakkımda</a><a class="on" href="../../#projeler" aria-current="true">Projeler</a><a href="../../#deneyim">Deneyim</a><a href="../../#horomania" lang="en">Horomania</a><a href="../../#iletisim">İletişim</a></nav>
+    <button class="ib" id="tema" type="button" aria-label="Açık temaya geç"></button>
+    <button class="ib menu" id="menu" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></button>
+  </div>
+  <div class="sheet" id="sheet"><div><div class="wrap"><a href="../../#hakkimda">Hakkımda</a><a href="../../#projeler">Projeler</a><a href="../../#deneyim">Deneyim</a><a href="../../#horomania" lang="en">Horomania</a><a href="../../#iletisim">İletişim</a></div></div></div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="p-hero" id="ust">
+  <div class="wrap p-hero-in">
+    <div class="crumb in" style="--d:0s"><a href="../../#proje-clawd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Projeler</a><span>Proje <b>04</b> / 04</span></div>
+    <div>
+      <p class="lb in" style="--d:.04s">Masaüstü karakteri, açık kaynak</p>
+      <div class="p-title in" style="--d:.1s"><svg class="px" viewBox="-2 -3 20 14" aria-hidden="true" style="background:#0f0f12"><rect class="cb" x="2" y="0" width="12" height="5"/><rect class="cb" x="0" y="2" width="2" height="2"/><rect class="cb" x="14" y="2" width="2" height="2"/><rect fill="#0f0f12" x="4" y="1" width="1" height="2"/><rect fill="#0f0f12" x="11" y="1" width="1" height="2"/><rect class="cb" x="3" y="5" width="1" height="3"/><rect class="cb" x="5" y="5" width="1" height="3"/><rect class="cb" x="10" y="5" width="1" height="3"/><rect class="cb" x="12" y="5" width="1" height="3"/></svg><h1>Clawd</h1></div>
+      <p class="p-lead in" style="--d:.18s">Ekranda dolaşan, <em>ipucu veren</em> küçük bir arkadaş.</p>
+      <dl class="p-meta in" style="--d:.26s"><div><dt>Durum</dt><dd>Açık kaynak, GitHub'da</dd></div><div><dt>Platform</dt><dd>Windows ve macOS</dd></div><div><dt>Yıl</dt><dd>2026</dd></div></dl>
+      <div class="btns in" style="--d:.34s"><a class="btn bp" href="https://github.com/tahir000/clawd">GitHub'da incele<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn" href="#ozellikler">Neler yapar<svg class="dn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+    </div>
+    <div>
+      <div class="p-vis t-cl in" style="--d:.12s"><div class="vis" id="clVis">
+        <div class="term"><div class="tb"><i></i><i></i><i></i><span>Claude Code</span></div><div class="tbody" aria-live="polite"><code id="tipC">/compact</code><span id="tipT">Konuşmayı özetleyip bağlamda yer açar. Konuşma kaldığı yerden sürer.</span><i class="caret" aria-hidden="true"></i></div></div>
+        <div class="walk" id="walk"><div class="bub" id="bub" aria-live="polite"></div><button class="clawd" id="clawd" type="button" aria-label="Clawd'a dokun"><svg viewBox="-1 -2 18 12" aria-hidden="true" shape-rendering="crispEdges">
+          <ellipse class="cs" cx="8" cy="9.2" rx="7" ry=".8"/>
+          <g><rect class="cb" x="2" y="0" width="12" height="5"/><rect class="cb" x="0" y="2" width="2" height="2"/><rect class="cb" x="14" y="2" width="2" height="2"/><rect class="ce" x="4" y="1" width="1" height="2"/><rect class="ce" x="11" y="1" width="1" height="2"/></g>
+          <g class="lA"><rect class="cb" x="3" y="5" width="1" height="3"/><rect class="cb" x="5" y="5" width="1" height="2"/><rect class="cb" x="10" y="5" width="1" height="3"/><rect class="cb" x="12" y="5" width="1" height="2"/></g>
+          <g class="lB"><rect class="cb" x="3" y="5" width="1" height="2"/><rect class="cb" x="5" y="5" width="1" height="3"/><rect class="cb" x="10" y="5" width="1" height="2"/><rect class="cb" x="12" y="5" width="1" height="3"/></g>
+        </svg></button></div>
+      </div></div>
+      <p class="v-hint in" style="--d:.5s">Clawd'a dokunun: zıplar ve yeni bir öneri yazar. Uzun süre dokunulmazsa uyur.</p>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <span class="num" aria-hidden="true">04</span>
+  <div class="wrap p-two">
+    <div class="rv"><p class="lb">Proje</p><h2>Piksel <em>piksel.</em></h2></div>
+    <div class="rv"><p class="p-desc">Claude Code'un maskotu Clawd'dan esinlenen, masaüstünde dolaşan piksel bir karakter. Üzerine tıklayınca konuşur; Claude öndeyken Claude Code komutlarıyla ilgili kısa öneriler verir, boş kalınca uyur. Windows sürümü C#, macOS sürümü Swift ile yazıldı; kaynak kodu MIT lisansıyla GitHub'da.</p><div class="chips"><span>C#</span><span lang="en">Swift</span><span lang="en">Windows</span><span>macOS</span></div></div>
+  </div>
+</section>
+
+<section class="p-sec">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="lb">Kısaca</p><h2>Üç <em>başlıkta.</em></h2></div><p>Karakter nereden geliyor, hangi sistemlerde çalışıyor ve hangi lisansla paylaşılıyor.</p></div>
+    <div class="p-facts"><div class="p-fact rv"><p class="k"><span>Karakter</span><b>01</b></p><h3>Claude Code'un maskotu</h3><p>Claude Code'un açılış ekranındaki turuncu piksel karakterden esinlendi; çizimi kodla yapıldı.</p></div><div class="p-fact rv"><p class="k"><span>İki sürüm</span><b>02</b></p><h3>Windows ve macOS</h3><p>Windows sürümü C#, macOS sürümü Swift ile yazıldı. Windows sürümü henüz Windows'ta denenmedi.</p></div><div class="p-fact rv"><p class="k"><span>Açık kaynak</span><b>03</b></p><h3>MIT lisansı</h3><p>Kaynak kodu GitHub'da. Lisans yalnız kodu kapsar; Clawd karakteri Anthropic'e aittir.</p></div></div>
+  </div>
+</section>
+
+<section class="p-sec" id="ozellikler">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="lb">Neler yapar</p><h2>Dört <em>huy.</em></h2></div><p>Küçük bir masaüstü arkadaşının dört alışkanlığı.</p></div>
+    <div class="p-feat"><div class="rv"><b>01</b><h3>Dolaşır</h3><p>Masaüstünde dolaşır; sürükleyip istediğiniz yere bırakabilirsiniz.</p></div><div class="rv"><b>02</b><h3>Konuşur</h3><p>Üzerine tıklayınca söz balonuyla konuşur.</p></div><div class="rv"><b>03</b><h3>Öneri verir</h3><p>Claude öndeyken Claude Code komutlarıyla ilgili kısa öneriler verir.</p></div><div class="rv"><b>04</b><h3>Uyur</h3><p>Boş kalınca uyur.</p></div></div>
+  </div>
+</section>
+
+<section class="p-next">
+  <div class="wrap">
+    <div class="p-end rv"><p>Hayran çalışmasıdır; Anthropic'in resmi ürünü değildir. Lisans yalnız kodu kapsar, Clawd karakteri Anthropic'e aittir.</p><div class="btns"><a class="btn bp" href="https://github.com/tahir000/clawd">GitHub'da incele<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div>
+    <a class="nx" href="../kerteriz/"><span><span class="lb">Sonraki proje</span><span class="nx-n"><img src="../../img/kerteriz.png" width="84" height="84" alt=""><span>Kerteriz</span></span></span><span class="nx-a" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <div class="nx-row"><a href="../ozunde/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Önceki: Özünde</a><a href="../../#proje-clawd">Bütün projeler<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>© 2026 Tahir Doğan, İstanbul.</span><button class="up" id="up" type="button">Başa dön<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></footer>
+</body>
+</html>
