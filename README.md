@@ -19,6 +19,4 @@ Tahir Doğan'ın kişisel web sitesi. Düz HTML, CSS ve JavaScript; GitHub Pages
 - Yeni arşiv kaydında: `horomania/data.js` başına kaydı ekle, `python3 araclar/horomania_uret.py` (arşiv sayfasını, saat sayfalarını, eksik kart görsellerini ve `sitemap.xml`'i yeniden yazar; kart görseli için macOS'taki `sips` gerekir)
 - Arşivde kayıt ve marka sayısı gösterilmez
 
-## Eski tasarımdan kalan dosyalar
-
-`style.css`, `polish.css`, `theme.css`, `theme.js`, `motion.js`, `intro.css`, `intro.js`, `assets/`, `horomania/app.js` ve `horomania/style.css` yeni sayfalarda kullanılmıyor.
+Eski tasarımın dosyaları (eski stil ve betikler, 3B giriş sahnesi, `assets/`, arşivin eski `app.js` ve `style.css` dosyaları) 10 Aralık 2026'da kaldırıldı; git geçmişinde duruyor.
