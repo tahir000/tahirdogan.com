@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#122d35"/><text x="31" y="44" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-size="37" letter-spacing="-2" fill="#fcfcfa">TD</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <style>
+    path { fill: #0F172A; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #FFFFFF; }
+    }
+  </style>
+  <path d="M 463.25 261.74 C 463.25 382.15 379.41 456.9 250.05 456.9 L 232.01 456.9 L 232.01 91.68 C 165.25 94.96 113.38 117.2 76.85 160.25 L 49.34 136.91 C 96.61 81.19 164.71 55.1 250.05 55.1 C 373.8 55.1 463.25 140.84 463.25 261.74 Z M 268.09 420.2 C 367.61 414.03 427.17 355.68 427.17 261.74 C 427.17 167.04 362.55 99.52 268.09 91.94 Z" fill-rule="nonzero"/>
+</svg>
